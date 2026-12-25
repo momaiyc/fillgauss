@@ -1,0 +1,46 @@
+# FillGauss main model: Concat(3DGS, text, position), qualitative fill prompts
+paths:
+  train_file: ./data/inside-fill/inside_train_object.json
+  val_file: ./data/inside-fill/inside_val_object.json
+  test_file: ./data/inside-fill/inside_val_object.json
+  resume_from_checkpoint: ''
+  output_dir: ./outputs/fillgauss
+  stage3_checkpoint: ./checkpoints/stage3_init
+training:
+  per_device_batch_size: 15
+  learning_rate: 0.0001
+  gradient_accumulation_steps: 2
+  num_train_epochs: 80
+  num_warmup_steps: 200
+  save_every: 5
+  eval_every: 1
+  log_every: 10
+  max_audio_duration: 2.98
+  freeze_gaussian_encoder: false
+  freeze_position_encoder: false
+  loss_type: mse
+model:
+  num_layers: 3
+  num_single_layers: 9
+  in_channels: 64
+  attention_head_dim: 128
+  joint_attention_dim: 1024
+  num_attention_heads: 4
+  audio_seq_len: 64
+  max_duration: 2
+  uncondition: true
+  text_encoder_name: ./checkpoints/flan-t5-large
+  text_embed_dim: 1024
+  ptv3_stride: 2,2,4,4
+  gaussian_embed_dim: 512
+  position_encoder:
+    num_frequencies: 10
+    input_dim: 63
+    hidden_dims:
+    - 256
+    - 512
+    output_dim: 1024
+  sh_degree: 1
+inference:
+  steps: 50
+  guidance_scale: 1.0

@@ -1,0 +1,24 @@
+# local links / large artifacts
+data
+checkpoints
+outputs
+generated
+wandb
+*.wav
+*.ply
+
+# third-party pretrained backbones
+audioldm_eval/MERT-v1-95M
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+pytorch_model.bin
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.idea/
+.DS_Store
