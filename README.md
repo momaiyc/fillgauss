@@ -25,7 +25,7 @@ pip install -e SplatFormer/Pointcept
 ```
 
 Download the frozen backbones from Hugging Face into `./checkpoints`:
-
+- fillgauss: https://huggingface.co/yangchen111/fillgauss
 - FLAN-T5-Large: https://huggingface.co/google/flan-t5-large
 - Stable Audio Open 1.0: https://huggingface.co/stabilityai/stable-audio-open-1.0
 
@@ -62,7 +62,8 @@ fillgauss/
     ├── flan-t5-large/
     └── stable-audio-open-1.0/
 ```
-
+## Dataset
+fillimpact :https://huggingface.co/datasets/yangchen111/fillimpact
 ## Inference
 
 Run the main model on the object-held-out test split:
